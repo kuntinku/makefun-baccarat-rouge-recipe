@@ -53,6 +53,10 @@ def main():
     if back != RECIPE:
         raise ValueError("round-trip failed: file differs from recipe")
     check_gate(back)
+    # Byte-count check: the file on disk must hold exactly the recipe's
+    # bytes, so an encoding surprise cannot slip a different text past.
+    if os.path.getsize(path) != len(RECIPE.encode("utf-8")):
+        raise ValueError("byte-count failed: file size does not match recipe")
     print("wrote %s (%d characters, %d bytes)" % (path, n, len(RECIPE.encode("utf-8"))))
     return 0
 
